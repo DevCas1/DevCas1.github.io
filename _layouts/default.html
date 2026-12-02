@@ -1,0 +1,25 @@
+{%- comment -%}
+  The shell every page renders inside: doctype, head, sidebar, the page's own
+  content, the back-to-top control and the script bundle.
+
+  A page opts in with `layout: default` in its front matter and supplies only
+  the markup between <body> and the back-to-top link -- normally the
+  <main id="main"> block.
+
+  Includes and {{ content }} sit at column 0 on purpose: any indentation
+  here would be prepended to the first line they emit.
+{%- endcomment -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+
+{% include head.html %}
+
+<body>
+{% include header.html %}
+{{ content }}
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+{% include scripts.html %}
+</body>
+
+</html>

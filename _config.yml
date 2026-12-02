@@ -19,6 +19,13 @@ baseurl: ""
 lang: nl
 timezone: Europe/Amsterdam
 
+# The `github-pages` gem forces `theme: jekyll-theme-primer` unless this key
+# is present. Primer ships its own `assets/css/style.scss`, which would
+# compile to the same path as this site's stylesheet, and it silently wraps
+# any page that lacks an explicit `layout` in its own markup. Neither is
+# wanted here, so the theme is disabled outright.
+theme: null
+
 # ── Collections ─────────────────────────────────────────────────────────────
 # One document per project. `output` writes them to exactly the URLs the site
 # has always used, so no existing link breaks:

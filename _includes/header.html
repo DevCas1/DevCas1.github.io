@@ -1,0 +1,38 @@
+{%- comment -%}
+  Sidebar: profile card, social links and the section nav.
+
+  Every nav link points at `/#<section>` rather than a bare `#<section>`.
+  assets/js/main.js only calls preventDefault when the hash target exists on
+  the current page, so this one form does the right thing everywhere: on the
+  home page it smooth-scrolls, and from a subpage it navigates back to the
+  home page and lets the browser apply the hash.
+
+  `page.active_section` marks which nav item is highlighted. On the home page
+  main.js takes over as the visitor scrolls; on subpages the hard-coded value
+  stands, because none of the home sections exist there for main.js to track.
+{%- endcomment %}
+{%- assign active = page.active_section | default: 'hero' %}
+  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+  <header id="header">
+    <div class="d-flex flex-column">
+
+      <div class="profile">
+        <img src="{{ '/assets/img/profile-img.jpg' | relative_url }}" alt="" class="img-fluid rounded-circle">
+        <h1 class="text-light"><a href="{{ '/' | relative_url }}">Sjouke IJntema</a></h1>
+        <div class="social-links mt-3 text-center">
+          <a href="https://www.github.com/DevCas1" class="github"><i class="bx bxl-github"></i></a>
+          <a href="https://www.linkedin.com/in/sjouke-yntema" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar">
+        <ul>
+          <li><a href="{{ '/#hero' | relative_url }}" class="nav-link scrollto{% if active == 'hero' %} active{% endif %}"><i class="bx bx-home"></i> <span>Home</span></a></li>
+          <li><a href="{{ '/#about' | relative_url }}" class="nav-link scrollto{% if active == 'about' %} active{% endif %}"><i class="bx bx-user"></i> <span>Over Mij</span></a></li>
+          <li><a href="{{ '/#resume' | relative_url }}" class="nav-link scrollto{% if active == 'resume' %} active{% endif %}"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+          <li><a href="{{ '/#portfolio' | relative_url }}" class="nav-link scrollto{% if active == 'portfolio' %} active{% endif %}"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>

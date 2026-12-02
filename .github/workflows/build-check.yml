@@ -1,0 +1,43 @@
+# Validates that the site builds and that every internal link and image
+# resolves. This workflow never publishes anything: GitHub Pages' own
+# implicit `pages-build-deployment` job remains the only thing that deploys,
+# and it only runs on push to the default branch.
+name: Jekyll build check
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jekyll-build-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and check links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      # The `github-pages` gem (see Gemfile) pins Jekyll 3.10 plus the exact
+      # plugin set GitHub Pages runs, so this build matches production.
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      # `strict_front_matter` is set in _config.yml, so a YAML typo fails here
+      # rather than being silently dropped from the published site.
+      - name: Build site
+        run: bundle exec jekyll build
+
+      # External URLs are skipped on purpose: third-party downtime must never
+      # fail a deploy.
+      - name: Check internal links and images
+        run: bundle exec htmlproofer ./_site --disable-external

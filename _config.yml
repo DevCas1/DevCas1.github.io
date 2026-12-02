@@ -1,0 +1,95 @@
+# =============================================================================
+# Jekyll configuration for DevCas1.github.io
+#
+# This site is published by GitHub Pages' implicit `pages-build-deployment`
+# workflow, which runs Jekyll 3.10 in --safe mode using the whitelisted
+# `github-pages` plugin set. Everything configured here therefore has to stay
+# inside that set -- see the Gemfile for how to reproduce the same build
+# locally and in CI.
+# =============================================================================
+
+# ── Identity ────────────────────────────────────────────────────────────────
+# Used by jekyll-seo-tag for <title>, meta description and Open Graph tags.
+title: Sjouke IJntema
+description: >-
+  Portfolio van Sjouke IJntema — software engineer, game developer en UX
+  designer uit Leeuwarden, Friesland.
+url: "https://devcas1.github.io"
+baseurl: ""
+lang: nl
+timezone: Europe/Amsterdam
+
+# ── Collections ─────────────────────────────────────────────────────────────
+# One document per project. `output` writes them to exactly the URLs the site
+# has always used, so no existing link breaks:
+#
+#   _portfolio/mayhamster.md  ->  /portfolio/mayhamster.html
+collections:
+  portfolio:
+    output: true
+    permalink: /portfolio/:name.html
+
+# ── Front matter defaults ───────────────────────────────────────────────────
+# Layouts live here so a new page or project only has to declare its own
+# content. Front matter written in a file always wins over these.
+defaults:
+  # Every project document renders through the project layout.
+  - scope:
+      path: ""
+      type: portfolio
+    values:
+      layout: project
+      images: []
+
+  # Standalone pages (index, ...) fall back to the shared shell layout.
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default
+
+# ── Plugins ─────────────────────────────────────────────────────────────────
+# Keep this list inside the GitHub Pages whitelist:
+# https://pages.github.com/versions/
+plugins:
+  - jekyll-seo-tag        # <title>, meta description, Open Graph, Twitter cards
+  - jekyll-sitemap        # /sitemap.xml
+  - jekyll-redirect-from  # safety net if a URL ever has to move
+
+# ── Markdown ────────────────────────────────────────────────────────────────
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+# ── Build behaviour ─────────────────────────────────────────────────────────
+# A YAML typo fails the build instead of being silently dropped.
+strict_front_matter: true
+
+# ── Excluded from the published site ────────────────────────────────────────
+# NOTE: setting this key *replaces* Jekyll's default exclude list rather than
+# appending to it, so the defaults are restated here.
+exclude:
+  - .sass-cache
+  - .jekyll-cache
+  - .jekyll-metadata
+  - .github
+  - .gitignore
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby
+  - package.json
+  - package-lock.json
+  - eslint.config.mjs
+  - README.md
+  - logs
+  - "*.log"
+  # Third-party docs page shipped inside the bootstrap-icons package. It is
+  # unlinked and references a stylesheet that does not exist, so publishing it
+  # only adds a broken page to the site.
+  - assets/vendor/bootstrap-icons/index.html

@@ -47,6 +47,10 @@ defaults:
     values:
       layout: project
       images: []
+      # Every project page sits under the Portfolio section, so its sidebar
+      # entry is the one marked active. Without this the header falls back to
+      # `hero` and highlights Home on every subpage.
+      active_section: portfolio
 
   # Standalone pages (index, ...) fall back to the shared shell layout.
   - scope:

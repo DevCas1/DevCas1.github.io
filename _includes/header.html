@@ -1,11 +1,9 @@
 {%- comment -%}
   Sidebar: profile card, social links and the section nav.
 
-  Every nav link points at `/#<section>` rather than a bare `#<section>`.
-  assets/js/main.js only calls preventDefault when the hash target exists on
-  the current page, so this one form does the right thing everywhere: on the
-  home page it smooth-scrolls, and from a subpage it navigates back to the
-  home page and lets the browser apply the hash.
+  The nav items and social links live in _data/site.yml -- this include only
+  renders them, so adding a link is a data change rather than an edit here.
+  Entries carrying `enabled: false` are skipped.
 
   `page.active_section` marks which nav item is highlighted. On the home page
   main.js takes over as the visitor scrolls; on subpages the hard-coded value
@@ -19,19 +17,23 @@
 
       <div class="profile">
         <img src="{{ '/assets/img/profile-img.jpg' | relative_url }}" alt="" class="img-fluid rounded-circle">
-        <h1 class="text-light"><a href="{{ '/' | relative_url }}">Sjouke IJntema</a></h1>
+        <h1 class="text-light"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
         <div class="social-links mt-3 text-center">
-          <a href="https://www.github.com/DevCas1" class="github"><i class="bx bxl-github"></i></a>
-          <a href="https://www.linkedin.com/in/sjouke-yntema" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+          {%- for social in site.data.site.socials %}
+          {%- unless social.enabled == false %}
+          <a href="{{ social.url }}" class="{{ social.name }}"><i class="bx {{ social.icon }}"></i></a>
+          {%- endunless %}
+          {%- endfor %}
         </div>
       </div>
 
       <nav id="navbar" class="nav-menu navbar">
         <ul>
-          <li><a href="{{ '/#hero' | relative_url }}" class="nav-link scrollto{% if active == 'hero' %} active{% endif %}"><i class="bx bx-home"></i> <span>Home</span></a></li>
-          <li><a href="{{ '/#about' | relative_url }}" class="nav-link scrollto{% if active == 'about' %} active{% endif %}"><i class="bx bx-user"></i> <span>Over Mij</span></a></li>
-          <li><a href="{{ '/#resume' | relative_url }}" class="nav-link scrollto{% if active == 'resume' %} active{% endif %}"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
-          <li><a href="{{ '/#portfolio' | relative_url }}" class="nav-link scrollto{% if active == 'portfolio' %} active{% endif %}"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+          {%- for item in site.data.site.nav %}
+          {%- unless item.enabled == false %}
+          <li><a href="{{ '/#' | append: item.id | relative_url }}" class="nav-link scrollto{% if active == item.id %} active{% endif %}"><i class="bx {{ item.icon }}"></i> <span>{{ item.label }}</span></a></li>
+          {%- endunless %}
+          {%- endfor %}
         </ul>
       </nav>
     </div>

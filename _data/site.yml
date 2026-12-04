@@ -1,0 +1,44 @@
+# =============================================================================
+# Sidebar content: the section nav and the social links.
+#
+# Both are lists so adding a link is a data change rather than an edit to
+# _includes/header.html. Entries are rendered unless they carry
+# `enabled: false`, which keeps an item out of the page without deleting it.
+#
+# `nav` links point at /#<id>. assets/js/main.js only calls preventDefault
+# when the hash target exists on the current page, so that single form
+# smooth-scrolls on the home page and navigates back to it from a subpage.
+# =============================================================================
+
+nav:
+  - id: hero
+    label: Home
+    icon: bx-home
+
+  - id: about
+    label: Over Mij
+    icon: bx-user
+
+  - id: resume
+    label: Resume
+    icon: bx-file-blank
+
+  - id: portfolio
+    label: Portfolio
+    icon: bx-book-content
+
+  # The contact section exists in index.html but is not wired to a form
+  # backend yet, so its nav item stays hidden until it is.
+  - id: contact
+    label: Contact
+    icon: bx-envelope
+    enabled: false
+
+socials:
+  - name: github
+    url: https://www.github.com/DevCas1
+    icon: bxl-github
+
+  - name: linkedin
+    url: https://www.linkedin.com/in/sjouke-yntema
+    icon: bxl-linkedin

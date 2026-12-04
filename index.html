@@ -65,64 +65,18 @@ layout: default
           </p>
         </div>
         <div class="row skills-content">
-          <div class="col-lg-6" data-aos="fade-up">
+          {%- for column in site.data.skills.columns %}
+          <div class="col-lg-6" data-aos="fade-up"{% if column.delay %} data-aos-delay="{{ column.delay }}"{% endif %}>
+            {%- for skill in column.skills %}
             <div class="progress">
-              <span class="skill">C# / .NET <i class="val">Ervaren</i></span>
+              <span class="skill">{{ skill.name | escape }}{% if skill.note %} <em>{{ skill.note | escape }}</em>{% else %} {% endif %}<i class="val">{{ skill.value | escape }}</i></span>
               <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                <div class="progress-bar" role="progressbar" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
             </div>
-            <div class="progress">
-              <span class="skill">Unity <em>(Game Engine)</em><i class="val">Ervaren</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">Python <i class="val">Enige Ervaring</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">C++ <i class="val">Beginner</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">Unreal <em>(Game Engine)</em><i class="val">Beginner</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
+            {%- endfor %}
           </div>
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <div class="progress">
-              <span class="skill">HTML <i class="val">Enige Ervaring</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">CSS <i class="val">Enige Ervaring</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">JavaScript <i class="val">Enige Ervaring</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-            <div class="progress">
-              <span class="skill">PHP <i class="val">Beginner</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-          </div>
+          {%- endfor %}
         </div>
       </div>
     </section>
@@ -134,67 +88,32 @@ layout: default
         </div>
         <div class="row">
           <div class="col-lg-6" data-aos="fade-up">
-            <h3 class="resume-title">Samenvatting</h3>
+            <h3 class="resume-title">{{ site.data.resume.summary.title | escape }}</h3>
             <div class="resume-item pb-0">
-              <h4>Sjouke IJntema</h4>
-              <p>
-                <em>
-                  Enthousiaste en leergierige programmeur die graag interactieve ervaringen creëert voor anderen.<br>
-                  Momenteel werkzaam bij VodafoneZiggo als Advisor bij afdeling Newbuild.
-                </em>
-              </p>
+              <h4>{{ site.data.resume.summary.name | escape }}</h4>
+              <p><em>{{ site.data.resume.summary.lines | join: "<br>" }}</em></p>
             </div>
-            <h3 class="resume-title">Opleidingen</h3>
+            <h3 class="resume-title">{{ site.data.resume.education.title | escape }}</h3>
+            {%- for item in site.data.resume.education.items %}
             <div class="resume-item">
-              <h4>HBO CMD - Game Design</h4>
-              <h5>2020 - 2021</h5>
-              <p><em>Hanze Hogeschool, Groningen</em></p>
+              <h4>{{ item.degree | escape }}</h4>
+              <h5>{{ item.period | escape }}</h5>
+              <p><em>{{ item.place | escape }}</em></p>
             </div>
-            <div class="resume-item">
-              <h4>HBO ICT - Software Engineer</h4>
-              <h5>2018 - 2020</h5>
-              <p><em>NHL Stenden, Leeuwarden</em></p>
-            </div>
-            <div class="resume-item">
-              <h4>MBO-4 Game Design</h4>
-              <h5>Behaald Juni 2018</h5>
-              <p><em>Friesland College, Leeuwarden</em></p>
-            </div>
+            {%- endfor %}
           </div>
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Professionele Ervaring</h3>
+            <h3 class="resume-title">{{ site.data.resume.experience.title | escape }}</h3>
+            {%- for item in site.data.resume.experience.items %}
             <div class="resume-item">
-              <h4>Gedetacheerd</h4>
-              <h5>2023 - 2025</h5>
-              <p><em>VodafoneZiggo, Groningen</em></p>
-              <p>
-                Vanuit afdeling Nieuwbouw en Kabelaanleg ben ik gedetacheerd bezig met verschillende projecten, zoals een Data-Analyse programma in Python, en interne tools voor bijvoorbeeld het verwerken van data vanuit verschillende afdelingen tot een uniforme output.<br />
-                Daarbij draag ik extra zorg voor een simpele gebruikerservaring, zodat de eindgebruiker zo weinig mogelijk frictie ervaart bij het gebruik van de tools, en de toepassing hiervan bij de gebruikelijke werkzaamheden.
-              </p>
+              <h4>{{ item.role | escape }}</h4>
+              <h5>{{ item.period | escape }}</h5>
+              <p><em>{{ item.place | escape }}</em></p>
+              {%- if item.text %}
+              <p>{{ item.text }}</p>
+              {%- endif %}
             </div>
-            <div class="resume-item">
-              <h4>Adviseur Nieuwbouw en Kabelaanleg</h4>
-              <h5>2022 - Heden</h5>
-              <p><em>VodafoneZiggo, Groningen</em></p>
-              <p>
-                Bij de afdeling Nieuwbouw & Kabelaanleg van VodafoneZiggo neem ik klanten in beheer waar de aanleg van signaalkabel naar de woning niet volledig volgens plan verloopt.<br />
-                Samen met mijn collega’s zorg ik ervoor dat de klant ondanks de tegenslagen volop van diensten kan genieten.
-              </p>
-            </div>
-            <div class="resume-item">
-              <h4>Technische Klantenservice</h4>
-              <h5>2021 - 2022</h5>
-              <p><em>VodafoneZiggo, Leeuwarden</em></p>
-              <p>
-                Bij de WifiCrew van VodafoneZiggo help ik dagelijks klanten met administratieve misverstanden tot lang spelende technische storingen, met als doel de klant met een glimlach weer te laten genieten van alle diensten.
-              </p>
-            </div>
-            <div class="resume-item">
-              <h4>Game Developer bij Maarsingh &amp; van Steijn</h4>
-              <h5>2017 - 2020</h5>
-              <p><em>Maarsingh &amp; van Steijn, Leeuwarden</em></p>
-              <p>Als programmeur maakte ik deel uit van een team van 8 dat samen de game Stressjam tot leven geroepen heeft.</p>
-            </div>
+            {%- endfor %}
           </div>
         </div>
       </div>

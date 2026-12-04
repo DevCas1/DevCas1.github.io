@@ -1,0 +1,16 @@
+{%- comment -%}
+  One card in the home portfolio grid. Pass the project as `p`:
+
+    {% include portfolio-card.html p=project %}
+
+  The markup is indented for its place inside .portfolio-container on the
+  home page, so it is used from column 0 there.
+{%- endcomment -%}
+          <div class="col-lg-4 col-md-6 portfolio-item filter-{{ include.p.category }}">
+            <a href="{{ include.p.url | relative_url }}" title="{{ include.p.card_title | default: include.p.heading | escape }}">
+              <div class="portfolio-wrap">
+                <img src="{{ include.p.card_image | relative_url }}" class="img-fluid" alt="">
+                <p class="portfolio-links">{{ include.p.heading }}</p>
+              </div>
+            </a>
+          </div>

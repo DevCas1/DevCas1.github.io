@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%}
+  One project page: breadcrumb, screenshot slider, project info, then the
+  description that the collection document supplies as its content.
+
+  {{ content }} sits at column 0 so the layout does not prefix the first line
+  of the rendered Markdown.
+{%- endcomment -%}
+<main id="main">
+
+  <section id="breadcrumbs" class="breadcrumbs">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <h2>{{ page.heading }}</h2>
+        <ol>
+          <li><a href="{{ '/#portfolio' | relative_url }}">Portfolio</a></li>
+          <li>{{ page.title }}</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio-details" class="portfolio-details">
+    <div class="container">
+      <div class="row gy-4">
+
+        <div class="col-lg-8">
+          <div class="portfolio-details-slider swiper">
+            <div class="swiper-wrapper align-items-center">
+              {%- for image in page.images %}
+              <div class="swiper-slide">
+                <img src="{{ image | relative_url }}" alt="">
+              </div>
+              {%- endfor %}
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="portfolio-info">
+            <h3>Project informatie</h3>
+            <ul>
+              <li><strong>Categorie</strong>: {% case page.category %}{% when 'game' %}Game{% when 'web' %}Website{% when 'app' %}Applicatie{% else %}{{ page.category }}{% endcase %}</li>
+              <li><strong>Project datum</strong>: {{ page.project_date }}</li>
+              <li><strong>Project URL</strong>: <a href="{{ page.project_url }}">{{ page.project_url }}</a></li>
+            </ul>
+          </div>
+          <div class="portfolio-description">
+            <h2>{{ page.description_heading }}</h2>
+{{ content }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>

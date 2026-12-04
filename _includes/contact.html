@@ -1,0 +1,54 @@
+{%- comment -%}
+  The contact section, rendered entirely from _data/contact.yml.
+
+  Two accessibility defects in the original markup are fixed here: every
+  label carried `for="name"` regardless of its input, so three of the four
+  bound to nothing, and the textarea had no `id` at all for a label to point
+  at. Labels now target their own field.
+
+  index.html ships this include wrapped in an HTML comment because the form
+  has no endpoint yet.
+{%- endcomment -%}
+    <section id="contact" class="contact">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>{{ site.data.contact.title | escape }}</h2>
+          <p>{{ site.data.contact.intro | escape }}</p>
+        </div>
+
+        <div class="row" data-aos="fade-in">
+
+          <div class="col-lg-12 mt-5 mt-lg-0 d-flex align-items-stretch">
+            <form action="{{ site.data.contact.endpoint }}" method="post" role="form" class="email-form">
+              {%- for group in site.data.contact.form %}
+              {%- if group.row %}
+              <div class="row">
+              {%- endif %}
+              {%- for field in group.fields %}
+                <div class="form-group{% if group.row %} col-md-6{% endif %}">
+                  <label for="{{ field.id }}">{{ field.label | escape }}</label>
+                  {%- if field.type == 'textarea' %}
+                  <textarea class="form-control" name="{{ field.id }}" id="{{ field.id }}" rows="{{ field.rows | default: 15 }}" required></textarea>
+                  {%- else %}
+                  <input type="{{ field.type }}" name="{{ field.id }}" class="form-control" id="{{ field.id }}" required>
+                  {%- endif %}
+                </div>
+              {%- endfor %}
+              {%- if group.row %}
+              </div>
+              {%- endif %}
+              {%- endfor %}
+              <div class="my-3">
+                <div class="loading">{{ site.data.contact.messages.loading | escape }}</div>
+                <div class="error-message"></div>
+                <div class="sent-message">{{ site.data.contact.messages.sent | escape }}</div>
+              </div>
+              <div class="text-center"><button type="submit">{{ site.data.contact.submit | escape }}</button></div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>

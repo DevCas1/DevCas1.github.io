@@ -5,6 +5,7 @@ category: game
 order: 1
 card_image: '/assets/img/portfolio/mayhamster/mayhamster.png'
 card_title: 'Oh No! Mayhamster!'
+card_text: 'Oh no! Mayhamster!'
 project_date: 'Maart 2025'
 project_url: 'https://devcas1.itch.io/oh-no-mayhamster'
 description_heading: 'Mayhamster, voortzetting van de Global Game Jam 2025 submissie'

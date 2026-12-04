@@ -3,6 +3,11 @@
 
     {% include portfolio-card.html p=project %}
 
+  Text resolution: `card_text` overrides `heading` for the visible label, and
+  `card_title` overrides it for the link tooltip. Both fall back to `heading`,
+  which is also the project page's <h2> -- three projects word their card
+  differently from their heading, so they set the overrides explicitly.
+
   The markup is indented for its place inside .portfolio-container on the
   home page, so it is used from column 0 there.
 {%- endcomment -%}
@@ -10,7 +15,7 @@
             <a href="{{ include.p.url | relative_url }}" title="{{ include.p.card_title | default: include.p.heading | escape }}">
               <div class="portfolio-wrap">
                 <img src="{{ include.p.card_image | relative_url }}" class="img-fluid" alt="">
-                <p class="portfolio-links">{{ include.p.heading }}</p>
+                <p class="portfolio-links">{{ include.p.card_text | default: include.p.heading | escape }}</p>
               </div>
             </a>
           </div>

@@ -9,7 +9,8 @@
 # =============================================================================
 
 # ── Identity ────────────────────────────────────────────────────────────────
-# Used by jekyll-seo-tag for <title>, meta description and Open Graph tags.
+# `title` builds every <title> in _includes/head.html. `description` is the
+# fallback meta description for pages that do not declare their own.
 title: Sjouke IJntema
 description: >-
   Portfolio van Sjouke IJntema — software engineer, game developer en UX

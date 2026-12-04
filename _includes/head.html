@@ -10,8 +10,9 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  {%- if page.description %}
-  <meta content="{{ page.description | escape }}" name="description">
+  {%- assign meta_description = page.description | default: site.description %}
+  {%- if meta_description %}
+  <meta content="{{ meta_description | escape }}" name="description">
   {%- endif %}
 
   <link href="{{ '/assets/img/favicon.png' | relative_url }}" rel="icon">

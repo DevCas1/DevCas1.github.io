@@ -1,0 +1,40 @@
+# Contact section content. index.html renders _includes/contact.html inside an
+# HTML comment until there is somewhere for the form to post to -- `endpoint`
+# is still a placeholder, so publishing the section now would only show a
+# button that does nothing.
+#
+# The form is grouped to mirror the markup: `row: true` groups render side by
+# side inside a Bootstrap row, the rest stack at full width. Each field's `id`
+# doubles as its `name`.
+
+endpoint: '#'
+
+title: 'Contact'
+intro: 'Voor contact kan onderstaande contactformulier ingevuld worden. Ik neem dan zo snel mogelijk contact met je op.'
+
+form:
+  - row: true
+    fields:
+      - label: 'Naam'
+        id: name
+        type: text
+
+      - label: 'Email'
+        id: email
+        type: email
+
+  - fields:
+      - label: 'Onderwerp'
+        id: subject
+        type: text
+
+      - label: 'Bericht'
+        id: message
+        type: textarea
+        rows: 15
+
+messages:
+  loading: 'Laden'
+  sent: 'Je bericht is verzonden, tot snel!'
+
+submit: 'Verzend Bericht'

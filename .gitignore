@@ -139,3 +139,16 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Jekyll build output and caches
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Bundler (see Gemfile)
+.bundle/
+vendor/bundle/
+vendor/cache/
+vendor/gems/
+vendor/ruby

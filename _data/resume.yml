@@ -1,0 +1,56 @@
+# Resume content: the summary block, then the education and experience lists.
+#
+# Plain fields (degree, role, period, place, name) are HTML-escaped by the
+# template. `text` is rendered as-is because experience entries use <br /> to
+# break their paragraphs.
+
+summary:
+  title: 'Samenvatting'
+  name: 'Sjouke IJntema'
+  lines:
+    - 'Enthousiaste en leergierige programmeur die graag interactieve ervaringen creëert voor anderen.'
+    - 'Momenteel werkzaam bij VodafoneZiggo als Advisor bij afdeling Newbuild.'
+
+education:
+  title: 'Opleidingen'
+  items:
+    - degree: 'HBO CMD - Game Design'
+      period: '2020 - 2021'
+      place: 'Hanze Hogeschool, Groningen'
+
+    - degree: 'HBO ICT - Software Engineer'
+      period: '2018 - 2020'
+      place: 'NHL Stenden, Leeuwarden'
+
+    - degree: 'MBO-4 Game Design'
+      period: 'Behaald Juni 2018'
+      place: 'Friesland College, Leeuwarden'
+
+experience:
+  title: 'Professionele Ervaring'
+  items:
+    - role: 'Gedetacheerd'
+      period: '2023 - 2025'
+      place: 'VodafoneZiggo, Groningen'
+      text: |-
+        Vanuit afdeling Nieuwbouw en Kabelaanleg ben ik gedetacheerd bezig met verschillende projecten, zoals een Data-Analyse programma in Python, en interne tools voor bijvoorbeeld het verwerken van data vanuit verschillende afdelingen tot een uniforme output.<br />
+        Daarbij draag ik extra zorg voor een simpele gebruikerservaring, zodat de eindgebruiker zo weinig mogelijk frictie ervaart bij het gebruik van de tools, en de toepassing hiervan bij de gebruikelijke werkzaamheden.
+
+    - role: 'Adviseur Nieuwbouw en Kabelaanleg'
+      period: '2022 - Heden'
+      place: 'VodafoneZiggo, Groningen'
+      text: |-
+        Bij de afdeling Nieuwbouw & Kabelaanleg van VodafoneZiggo neem ik klanten in beheer waar de aanleg van signaalkabel naar de woning niet volledig volgens plan verloopt.<br />
+        Samen met mijn collega’s zorg ik ervoor dat de klant ondanks de tegenslagen volop van diensten kan genieten.
+
+    - role: 'Technische Klantenservice'
+      period: '2021 - 2022'
+      place: 'VodafoneZiggo, Leeuwarden'
+      text: |-
+        Bij de WifiCrew van VodafoneZiggo help ik dagelijks klanten met administratieve misverstanden tot lang spelende technische storingen, met als doel de klant met een glimlach weer te laten genieten van alle diensten.
+
+    - role: 'Game Developer bij Maarsingh & van Steijn'
+      period: '2017 - 2020'
+      place: 'Maarsingh & van Steijn, Leeuwarden'
+      text: |-
+        Als programmeur maakte ik deel uit van een team van 8 dat samen de game Stressjam tot leven geroepen heeft.

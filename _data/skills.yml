@@ -1,0 +1,49 @@
+# Skill bars, grouped into the two columns the section renders.
+#
+# `level` is written to aria-valuenow and assets/js/main.js reads it back to
+# set the bar's width, so that number is the only thing controlling how far
+# each bar fills. `note` is optional and renders inside <em>.
+#
+# The second column carries a delay so it fades in just after the first.
+
+columns:
+  - skills:
+      - name: 'C# / .NET'
+        value: 'Ervaren'
+        level: 75
+
+      - name: 'Unity'
+        note: '(Game Engine)'
+        value: 'Ervaren'
+        level: 75
+
+      - name: 'Python'
+        value: 'Enige Ervaring'
+        level: 50
+
+      - name: 'C++'
+        value: 'Beginner'
+        level: 25
+
+      - name: 'Unreal'
+        note: '(Game Engine)'
+        value: 'Beginner'
+        level: 25
+
+  - delay: 100
+    skills:
+      - name: 'HTML'
+        value: 'Enige Ervaring'
+        level: 50
+
+      - name: 'CSS'
+        value: 'Enige Ervaring'
+        level: 50
+
+      - name: 'JavaScript'
+        value: 'Enige Ervaring'
+        level: 50
+
+      - name: 'PHP'
+        value: 'Beginner'
+        level: 25
